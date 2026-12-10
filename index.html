@@ -367,6 +367,7 @@ footer p{color:var(--soft);margin:0}
     <div><label for="place">Where you play</label><input id="place" type="text" placeholder="Field or dome name"></div>
     <div class="two"><div><label for="want">What you want</label><select id="want"><option>Game photos</option><option>Game photos and a matchday poster</option><option>Just a matchday poster</option></select></div><div><label for="qty">How many photos (10 minimum)</label><input id="qty" type="number" min="10" step="1" value="15" inputmode="numeric"></div></div>
     <div><label for="name">Your first name and role</label><input id="name" type="text" placeholder="e.g. Sam, team manager"></div>
+    <div class="two"><div><label for="cemail">Your email (so we can reply)</label><input id="cemail" type="email" autocomplete="email" placeholder="you@example.com"></div><div><label for="cphone">Phone (optional)</label><input id="cphone" type="tel" autocomplete="tel" placeholder="optional"></div></div>
     <div class="two"><div><label for="jersey">Player jersey number(s)</label><input id="jersey" type="text" inputmode="numeric" placeholder="e.g. 10, 67"></div><div><label for="kit">Jersey colour</label><input id="kit" type="text" placeholder="e.g. black and gold"></div></div>
     <div><label for="notes">Anything else</label><textarea id="notes" placeholder="Anything we should know"></textarea></div>
     <p class="err" id="err" role="alert"></p>
@@ -625,16 +626,17 @@ $("faqList").innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}
 $("f").addEventListener("submit",e=>{
   e.preventDefault();
   const v=id=>$(id).value.trim();
-  if(!v("team")||!v("date")||!v("name")){$("err").textContent="Please add your team, the game date and your name.";return}
+  if(!v("team")||!v("date")||!v("name")||!v("cemail")){$("err").textContent="Please add your team, the game date, your name and your email.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("cemail"))){$("err").textContent="Please check your email address.";return}
   const q=Math.max(10,parseInt(v("qty"),10)||10);$("qty").value=q;
   $("err").textContent="";
   let d=v("date");try{const [y,m,dd]=d.split("-").map(Number);d=new Date(y,m-1,dd).toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"})}catch(_){}
-  const text=`Hi SLFlicks! I'd like to book a shoot.\nTeam: ${v("team")}${v("league")?` (${v("league")})`:""}\nGame: ${d}${v("time")?` at ${v("time")}`:""}\nWhere: ${v("place")||"to confirm"}\nWhat we want: ${v("want")}${v("want")!=="Just a matchday poster"?`\nPhotos: ${q} × $3.50 = ${money(q*3.5)}`:""}${v("jersey")?`\nFocus on jersey #: ${v("jersey")}`:""}${v("kit")?`\nJersey colour: ${v("kit")}`:""}\nFrom: ${v("name")}${v("notes")?`\nNotes: ${v("notes")}`:""}`;
+  const text=`Hi SLFlicks! I'd like to book a shoot.\nTeam: ${v("team")}${v("league")?` (${v("league")})`:""}\nGame: ${d}${v("time")?` at ${v("time")}`:""}\nWhere: ${v("place")||"to confirm"}\nWhat we want: ${v("want")}${v("want")!=="Just a matchday poster"?`\nPhotos: ${q} × $3.50 = ${money(q*3.5)}`:""}${v("jersey")?`\nFocus on jersey #: ${v("jersey")}`:""}${v("kit")?`\nJersey colour: ${v("kit")}`:""}\nFrom: ${v("name")}\nEmail: ${v("cemail")}${v("cphone")?`\nPhone: ${v("cphone")}`:""}${v("notes")?`\nNotes: ${v("notes")}`:""}`;
   if(WEB3FORMS_KEY){
     if($("botcheck").checked)return;
     const sb=$("sendBtn");sb.disabled=true;sb.textContent="Sending…";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"New SLFlicks booking: "+v("team"),from_name:"SLFlicks website",message:text})})
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"New SLFlicks booking: "+v("team"),from_name:"SLFlicks website",email:v("cemail"),replyto:v("cemail"),message:text})})
     .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
       $("f").style.display="none";$("msgTxt").textContent=text;$("sendBtns").innerHTML="";
       $("msg").querySelector("b").textContent="Booking sent! We'll get back to you soon.";$("copied").textContent="";$("msg").classList.add("on");})
