@@ -144,7 +144,7 @@ h1,h2,h3{margin:0;line-height:.95;font-weight:400;font-family:Anton,Impact,"Aria
 </div></section>
 
 <style>
-#gear{height:900vh}
+#gear{height:900vh}#gear .pin{touch-action:none;overscroll-behavior:none}
 #gear .pin{background:#000;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0}
 .camwrap{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 45% 50%,#1c1c1c 0%,#0a0a0a 60%,#000 100%)}
 .camwrap::before{content:"";position:absolute;left:18%;right:22%;bottom:16%;height:9%;background:radial-gradient(closest-side,#000c,#0000);filter:blur(6px)}
@@ -544,10 +544,12 @@ const gTop=()=>gear.getBoundingClientRect().top+scrollY,gRange=()=>Math.max(1,ge
 const posOf=i=>gTop()+gRange()*(i+.45)/STEPS;
 const inGear=()=>{const r=gear.getBoundingClientRect();return r.top<=2&&r.bottom>=innerHeight-2};
 const curStep=()=>Math.max(0,Math.min(STEPS-1,Math.round(((scrollY-gTop())/gRange())*STEPS-.45)));
-function goTo(y){busy=true;const y0=scrollY,t0=performance.now(),d=reduce?0:650;document.documentElement.style.scrollBehavior="auto";
+function goTo(y){busy=true;const H=document.documentElement,y0=scrollY,t0=performance.now(),d=reduce?0:650;H.style.scrollBehavior="auto";H.style.overflow="hidden";
   const st=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+(y-y0)*e);
-    if(k<1)requestAnimationFrame(st);else{busy=false;lockUntil=performance.now()+380;document.documentElement.style.scrollBehavior=""}};requestAnimationFrame(st)}
+    if(k<1)requestAnimationFrame(st);else{scrollTo(0,y);H.style.overflow="";H.style.scrollBehavior="";
+      setTimeout(()=>{if(Math.abs(scrollY-y)>2)scrollTo(0,y);busy=false;lockUntil=performance.now()+380},60)}};requestAnimationFrame(st)}
 function step(dir){const i=curStep(),n=i+dir;if(n<0||n>=STEPS)return false;goTo(posOf(n));return true}
+function leave(dir){goTo(dir>0?gTop()+gear.offsetHeight:Math.max(0,gTop()-innerHeight*.5))}
 addEventListener("wheel",e=>{
   if(reduce||!inGear())return;const now=performance.now();
   if(busy||now<lockUntil){e.preventDefault();lockUntil=Math.max(lockUntil,now+180);return}
@@ -555,10 +557,9 @@ addEventListener("wheel",e=>{
   if(step(e.deltaY>0?1:-1))e.preventDefault();
 },{passive:false});
 addEventListener("touchstart",e=>{tY=inGear()?e.touches[0].clientY:null},{passive:true});
-addEventListener("touchmove",e=>{if(tY===null||reduce)return;const dy=tY-e.touches[0].clientY,i=curStep();
-  const leaving=(dy<0&&i===0)||(dy>0&&i===STEPS-1);if(!leaving)e.preventDefault()},{passive:false});
+addEventListener("touchmove",e=>{if(tY!==null&&!reduce&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener("touchend",e=>{if(tY===null||reduce)return;const dy=tY-(e.changedTouches[0]?.clientY??tY);tY=null;
-  if(busy||Math.abs(dy)<28)return;step(dy>0?1:-1)},{passive:true});
+  if(busy||Math.abs(dy)<28)return;const dir=dy>0?1:-1;if(!step(dir))leave(dir)},{passive:true});
 addEventListener("keydown",e=>{if(reduce||!inGear()||busy)return;const k=e.key;
   if(["ArrowDown","PageDown"," "].includes(k)){if(step(1))e.preventDefault()}else if(["ArrowUp","PageUp"].includes(k)){if(step(-1))e.preventDefault()}});
 /* landing between parts (scrollbar, links) settles onto the nearest one */
