@@ -146,7 +146,7 @@ input:focus{outline:none;border-color:var(--lime)}
 {
 const WEB3FORMS_KEY="31326a77-b534-47b4-8756-9dbbaac6557c";
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
-const qp=new URLSearchParams(location.search);["team","qty"].forEach(k=>{if(qp.get(k))$(k).value=qp.get(k)});
+const qp=new URLSearchParams(location.search);["team","qty","gdate","field"].forEach(k=>{if(qp.get(k))$(k).value=qp.get(k)});
 const money=n=>"$"+n.toFixed(2);
 const tot=()=>{const q=Math.max(10,parseInt(v("qty"),10)||10);$("tot").textContent="Total: "+money(q*3.5);return q};
 $("qty").addEventListener("input",tot);tot();
