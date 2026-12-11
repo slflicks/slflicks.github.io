@@ -638,7 +638,7 @@ $("f").addEventListener("submit",e=>{
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
       body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"New SLFlicks booking: "+v("team"),from_name:"SLFlicks website",email:v("cemail"),replyto:v("cemail"),message:text})})
     .then(r=>r.json()).then(j=>{if(!j.success)throw 0;
-      $("f").style.display="none";$("msgTxt").textContent=text;$("sendBtns").innerHTML="";
+      $("f").style.display="none";$("msgTxt").textContent=text;$("sendBtns").innerHTML=`<a class="btn" href="agreement.html?team=${encodeURIComponent(v("team"))}&qty=${q}">Next: parent signs the photo agreement</a>`;
       $("msg").querySelector("b").textContent="Booking sent! We'll get back to you soon.";$("copied").textContent="";$("msg").classList.add("on");})
     .catch(()=>{$("err").textContent="That didn't send. Please try again in a minute.";})
     .finally(()=>{sb.disabled=false;sb.textContent="Send booking"});
