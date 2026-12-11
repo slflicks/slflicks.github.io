@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLFlicks photo agreement</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400..900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* SLFlicks e-contract: same black, lime and white look as the main site */
+:root{--lime:#dcf15d;--soft:#b4b4b4;--line:#ffffff22;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;font:16px/1.6 Archivo,Arial,sans-serif}
+h1,h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05}
+a{color:var(--lime)}
+.wrap{max-width:760px;margin:0 auto;padding:28px max(5vw,16px) 80px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:24px;color:#fff;text-decoration:none}.logo span{color:var(--lime)}
+h1{font-size:clamp(40px,8vw,64px);margin-top:18px}
+.lead{color:#d4d4d4;font-size:17px;margin:10px 0 0}
+section{border-top:1px solid var(--line);padding:22px 0}
+h2{font-size:28px;color:var(--lime);margin-bottom:8px}
+p,li{color:#e4e4e4}ul{padding-inline-start:20px;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid #ffffff2a;background:#0d0d0d;color:#fff}
+input:focus{outline:none;border-color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:14px;background:#0d0d0d;cursor:pointer;font-weight:400}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--lime);margin-top:2px}
+.total{font-family:Anton,Impact,sans-serif;font-size:34px;color:var(--lime);margin-top:6px}
+.padbox{position:relative;height:200px;border-radius:14px;background:#fff;overflow:hidden;touch-action:none}
+#pad{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.padhint{position:absolute;left:18px;bottom:30px;color:#999;font-weight:700;pointer-events:none}
+.padline{position:absolute;left:16px;right:16px;bottom:52px;border-bottom:2px dashed #ccc;pointer-events:none}
+.btn.small2{min-height:44px;width:auto;margin-top:10px;padding:0 18px}
+.done img{display:block;max-width:320px;width:100%;background:#fff;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;border:0;background:var(--lime);color:#000;font:inherit;font-weight:800;cursor:pointer;width:100%;margin-top:18px}
+.btn.out{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+.btn:disabled{opacity:.5}
+.err{color:#ffb4b4;font-weight:700;min-height:1.4em;margin:10px 0 0}
+.done{display:none;background:#fff;color:#000;border-radius:20px;padding:22px;margin-top:20px}
+.done.on{display:block}.done h2{color:#000}.done p{color:#222}
+.done pre{white-space:pre-wrap;font:14px/1.5 Archivo,Arial;background:#f0f0f0;border-radius:10px;padding:12px}
+.small{font-size:13px;color:var(--soft)}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.wrap{padding:0}form,.noprint{display:none!important}.done{display:block;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="./">SL<span>FLICKS</span></a>
+  <h1>Photo agreement</h1>
+  <p class="lead">A parent or guardian signs this online for every player under 18. It takes about 2 minutes. Nothing is posted and no photos are sent until it's signed.</p>
+
+  <form id="f" novalidate>
+  <section>
+    <h2>1. Services and prices</h2>
+    <p>SLFlicks charges $3.50 for each edited photo, with a minimum order of 10 photos ($35.00).</p>
+    <table><tr><td>Edited game photo</td><td>$3.50 each</td></tr><tr><td>Minimum order</td><td>10 photos ($35.00)</td></tr><tr><td>Extra photos from the same game, ordered later</td><td>$3.50 each</td></tr><tr><td>Matchday poster</td><td>Agreed before the game</td></tr></table>
+    <p>SLFlicks shoots the whole game from the sideline, then sends a selection of photos. You pick which photos you want, up to the number ordered.</p>
+    <div class="two"><div><label for="team">Team</label><input id="team" type="text" required></div><div><label for="gdate">Game date</label><input id="gdate" type="date" required></div></div>
+    <div class="two"><div><label for="field">Field or dome</label><input id="field" type="text"></div><div><label for="qty">Number of photos (10 minimum)</label><input id="qty" type="number" min="10" value="10" inputmode="numeric"></div></div>
+    <div class="total" id="tot">Total: $35.00</div>
+  </section>
+
+  <section>
+    <h2>2. Payment</h2>
+    <ul>
+      <li>Payment is due within 3 days of getting your photo preview, and before the full-size photos are sent.</li>
+      <li>Pay by Interac e-Transfer (details are in your booking confirmation email) or cash in person.</li>
+      <li>Every order is at least $35.00, even if fewer than 10 photos are chosen.</li>
+      <li>SLFlicks sends a written receipt for every payment.</li>
+      <li>Full-size photos are sent once payment arrives. Unpaid orders are cancelled after 14 days.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Cancellations and weather</h2>
+    <ul>
+      <li>Game cancelled or moved: SLFlicks will try to shoot the new date. If it can't, nothing is owed.</li>
+      <li>You cancel before the game: nothing is owed.</li>
+      <li>SLFlicks can't make it: we tell you as early as possible, and nothing is owed.</li>
+      <li>Photos already chosen and sent still need to be paid for.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Photo permission</h2>
+    <p>Tick every box you agree to. A box left empty means no.</p>
+    <label class="check"><input type="checkbox" id="pTake"><span>SLFlicks may <b>take and edit</b> photos of my child at this game.</span></label>
+    <label class="check"><input type="checkbox" id="pPost"><span>SLFlicks may <b>post</b> photos of my child on the SLFlicks Instagram and website.</span></label>
+    <label class="check"><input type="checkbox" id="pPoster"><span>SLFlicks may use photos of my child in <b>matchday posters</b> shared with the team.</span></label>
+    <label class="check"><input type="checkbox" id="pName"><span>SLFlicks may use my child's <b>first name</b> with posted photos. Last names are never used.</span></label>
+    <label class="check"><input type="checkbox" id="pTag"><span>SLFlicks may <b>tag the team's</b> Instagram account in posts.</span></label>
+    <p class="small">You can change your mind at any time. Message SLFlicks and any post of your child comes down within 48 hours.</p>
+  </section>
+
+  <section>
+    <h2>5. Privacy rules we follow</h2>
+    <ul>
+      <li>No last names, home addresses, schools or phone numbers in any post or caption.</li>
+      <li>No location tags or live posts while a game is still going.</li>
+      <li>Last names on jerseys are blurred or cropped out before posting.</li>
+      <li>Photos are never sold or used in ads for other businesses.</li>
+      <li>Unflattering photos, injuries and upset players are never posted.</li>
+      <li>Photos are shared only with the family who ordered them.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Who owns the photos</h2>
+    <ul>
+      <li>SLFlicks owns the photos it takes.</li>
+      <li>You may save, print and share your photos and post them on your own social media. Please credit @SLFlicks.</li>
+      <li>You may not sell the photos, remove the SLFlicks watermark, or use them to advertise a business.</li>
+      <li>Teams and leagues may share team photos on their own pages with credit to SLFlicks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. Sign</h2>
+    <div class="two"><div><label for="player">Player's first name</label><input id="player" type="text" required></div><div><label for="jersey">Jersey number</label><input id="jersey" type="text" inputmode="numeric"></div></div>
+    <label for="pname">Parent or guardian's full name</label><input id="pname" type="text" autocomplete="name" required>
+    <div class="two"><div><label for="pemail">Email</label><input id="pemail" type="email" autocomplete="email" required></div><div><label for="pphone">Phone (optional)</label><input id="pphone" type="tel" autocomplete="tel"></div></div>
+    <label id="padLbl">Sign with your finger</label>
+    <div class="padbox"><canvas id="pad" aria-labelledby="padLbl" role="img"></canvas><span class="padhint" id="padHint">Sign here</span><div class="padline"></div></div>
+    <button class="btn out small2" type="button" id="clear">Clear signature</button>
+    <label class="check"><input type="checkbox" id="agree"><span>I am this player's parent or legal guardian. I have read this agreement, I agree to the prices and payment terms, and I give the photo permissions I ticked above. My signature drawn above is my electronic signature.</span></label>
+    <input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit" id="go">Sign agreement</button>
+    <p class="small">SLFlicks agrees to these terms when it confirms your booking. Your drawn signature, the date and time are sent to SLFlicks by email.</p>
+  </section>
+  </form>
+
+  <div class="done" id="done" aria-live="polite">
+    <h2>Signed. Thank you!</h2>
+    <p>SLFlicks has your signed agreement. Keep a copy for yourself:</p>
+    <pre id="copyTxt"></pre>
+    <p><b>Signature</b></p><img id="sigImg" alt="Parent signature">
+    <button class="btn noprint" type="button" id="save">Save or print my copy</button>
+  </div>
+</div>
+
+<script>
+{
+const WEB3FORMS_KEY="31326a77-b534-47b4-8756-9dbbaac6557c";
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+const qp=new URLSearchParams(location.search);["team","qty"].forEach(k=>{if(qp.get(k))$(k).value=qp.get(k)});
+const money=n=>"$"+n.toFixed(2);
+const tot=()=>{const q=Math.max(10,parseInt(v("qty"),10)||10);$("tot").textContent="Total: "+money(q*3.5);return q};
+$("qty").addEventListener("input",tot);tot();
+/* signature pad: finger, stylus or mouse */
+const pad=$("pad"),ctx=pad.getContext("2d");let strokes=[],cur=null;
+function size(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1;pad.width=r.width*d;pad.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);redraw()}
+function redraw(){const r=pad.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.lineWidth=2.6;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#111";
+  for(const s of strokes){ctx.beginPath();s.forEach((p,i)=>{const x=p[0]*r.width,y=p[1]*r.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(s.length===1){ctx.arc(s[0][0]*r.width,s[0][1]*r.height,1.3,0,7)}ctx.stroke()}
+  $("padHint").style.display=strokes.length?"none":""}
+const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+pad.addEventListener("pointerdown",e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);redraw()});
+pad.addEventListener("pointermove",e=>{if(!cur)return;e.preventDefault();cur.push(pt(e));redraw()});
+const end=()=>{cur=null};pad.addEventListener("pointerup",end);pad.addEventListener("pointercancel",end);
+$("clear").onclick=()=>{strokes=[];redraw()};
+new ResizeObserver(size).observe(pad);
+const inked=()=>strokes.reduce((n,s)=>n+s.length,0)>=8;
+function sigSVG(){const W=600,H=200,d=strokes.map(s=>"M"+s.map(p=>Math.round(p[0]*W)+" "+Math.round(p[1]*H)).join("L")).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const yn=id=>$(id).checked?"YES":"no";
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();$("err").textContent="";
+  const need=["team","gdate","player","pname","pemail"];
+  if(need.some(k=>!v(k))){$("err").textContent="Please fill in the team, game date, player's name, your name and email.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("pemail"))){$("err").textContent="Please check your email address.";return}
+  if(!inked()){$("err").textContent="Please sign in the white box with your finger.";return}
+  if(!$("agree").checked){$("err").textContent="Please tick the box to agree before signing.";return}
+  if($("botcheck").checked)return;
+  const svg=sigSVG(),sigURL="data:image/svg+xml;base64,"+btoa(svg);
+  const q=tot(),when=new Date().toLocaleString("en-CA",{dateStyle:"long",timeStyle:"short"});
+  const text=`SIGNED SLFLICKS PHOTO AGREEMENT
+Signed: ${when}
+
+Team: ${v("team")}
+Game date: ${v("gdate")}
+Field: ${v("field")||"-"}
+Photos: ${q} x $3.50 = ${money(q*3.5)}
+
+Player: ${v("player")}${v("jersey")?` (#${v("jersey")})`:""}
+Parent or guardian: ${v("pname")}
+Email: ${v("pemail")}${v("pphone")?`\nPhone: ${v("pphone")}`:""}
+
+Photo permissions:
+- Take and edit photos: ${yn("pTake")}
+- Post on Instagram and website: ${yn("pPost")}
+- Use in matchday posters: ${yn("pPoster")}
+- Use first name with posts: ${yn("pName")}
+- Tag the team's Instagram: ${yn("pTag")}
+
+Electronic signature: drawn by ${v("pname")} (picture link below)
+Agreed to the prices, payment terms, cancellation rules, privacy rules and photo ownership in the SLFlicks photo agreement.`;
+  const b=$("go");b.disabled=true;b.textContent="Signing…";
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+    body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"Signed SLFlicks agreement: "+v("team")+" - "+v("player"),from_name:"SLFlicks agreements",email:v("pemail"),replyto:v("pemail"),message:text,signature_picture:sigURL})})
+  .then(r=>r.json()).then(j=>{if(!j.success)throw 0;$("f").style.display="none";$("copyTxt").textContent=text;$("sigImg").src=sigURL;$("done").classList.add("on");scrollTo(0,0)})
+  .catch(()=>{$("err").textContent="That didn't go through. Please try again in a minute."})
+  .finally(()=>{b.disabled=false;b.textContent="Sign agreement"});
+});
+$("save").onclick=()=>window.print();
+}
+</script>
+</body>
+</html>
